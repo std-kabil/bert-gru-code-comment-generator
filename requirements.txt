@@ -1,0 +1,13 @@
+torch>=2.1.0
+transformers>=4.42.0
+datasets>=2.19.0
+tokenizers>=0.15.2
+sentencepiece>=0.1.99
+sacrebleu>=2.3.1
+rouge-score>=0.1.2
+evaluate>=0.4.2
+pandas>=2.2.2
+pyarrow>=15.0.2
+PyYAML>=6.0.1
+tqdm>=4.66.3
+numpy>=1.26.4

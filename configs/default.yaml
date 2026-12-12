@@ -1,0 +1,57 @@
+# Default configuration for the Code Comment Generator
+
+project:
+  seed: 42
+  output_dir: runs/exp1
+  device: auto   # auto|cpu|cuda
+
+# Data settings
+data:
+  dataset_name: "claudios/code_search_net"  # HuggingFace dataset
+  language: "python"           # filter by language; set null to disable
+  num_workers: 4
+  max_samples: null             # for debugging; set an int to subsample
+
+# Tokenizers
+# Code uses BERT tokenizer; comments use separate tokenizer.
+# By default we reuse BERT tokenizer and add BOS/EOS for targets.
+tokenizer:
+  code_name_or_path: "bert-base-uncased"
+  comment_name_or_path: "bert-base-uncased"   # can be a trained tokenizer dir
+  add_special_tokens:
+    bos_token: "<s>"
+    eos_token: "</s>"
+    pad_token: "[PAD]"
+  max_src_len: 512
+  max_tgt_len: 64
+
+# Model hyperparameters
+model:
+  bert_name_or_path: "bert-base-uncased"
+  freeze_bert: true
+  decoder_hidden_size: 768
+  decoder_layers: 1
+  dropout: 0.1
+  tie_embeddings: true
+
+# Training hyperparameters
+train:
+  batch_size: 8
+  max_epochs: 3
+  lr: 0.001
+  weight_decay: 0.01
+  warmup_ratio: 0.05
+  grad_clip_norm: 1.0
+  label_smoothing: 0.1
+  teacher_forcing: 0.5
+  fp16: true
+  save_every_epochs: 1
+
+# Decoding / inference
+inference:
+  max_gen_len: 64
+  beam_size: 4
+  length_penalty: 0.9
+
+logging:
+  log_every_steps: 50
